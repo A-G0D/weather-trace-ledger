@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "window": 14,
+  "quantile": 0.95,
+  "merge_gap": 7,
+  "seed": 7,
+  "injection": {"count": 5, "delta": 2.0, "repeats": 3},
+  "jobs": [
+    {
+      "id": "noaa-USW00013743",
+      "path": "monitor.csv",
+      "timestamp": "DATE",
+      "time_format": "%Y-%m-%d",
+      "interval_seconds": 86400,
+      "features": ["TMAX", "TMIN"],
+      "baseline_end": "2020-12-31",
+      "calibration_end": "2022-12-31"
+    },
+    {
+      "id": "uci-bike-sharing-day",
+      "path": "day.csv",
+      "timestamp": "dteday",
+      "time_format": "%Y-%m-%d",
+      "interval_seconds": 86400,
+      "features": ["cnt", "registered"],
+      "baseline_end": "2011-12-31",
+      "calibration_end": "2012-03-31"
+    }
+  ]
+}

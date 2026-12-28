@@ -1,0 +1,101 @@
+plan ok, contract 46c2ecb325c98e63eccf3043575e79cd24975cc6c62444e9bfd03ae5b36b8d03
+job noaa-USW00013743: monitor.csv rows 2922 unique 2922 grid 2922 from 2018-01-01T00:00:00 step 86400s
+  diagnostics: bad_time=0, duplicates=0, conflicting_duplicates=0, unsorted=False, unparseable=0, nonfinite=0, missing_steps=0, gap_runs=0, longest_gap=0, missing_values=[0, 0]
+  baseline steps 1096, calibration steps 730, holdout steps 1096, window 14
+job uci-bike-sharing-day: day.csv rows 731 unique 731 grid 731 from 2011-01-01T00:00:00 step 86400s
+  diagnostics: bad_time=0, duplicates=0, conflicting_duplicates=0, unsorted=False, unparseable=0, nonfinite=0, missing_steps=0, gap_runs=0, longest_gap=0, missing_values=[0, 0]
+  baseline steps 365, calibration steps 91, holdout steps 275, window 14
+preview only; nothing written
+Trace Ledger run a96af9534a44b1ee contract 46c2ecb325c98e63 algorithm traceledger-1
+job noaa-USW00013743: 2922 grid steps, baseline 9696b3934d6d, holdout 1096 steps
+  wasserstein   raw alerts 90/1096 incidents 16 | injected recall 15/15 ci95 [0.796111, 1.0] median delay 3 | control hits 8/15
+  median_shift  raw alerts 119/1096 incidents 18 | injected recall 15/15 ci95 [0.796111, 1.0] median delay 6 | control hits 10/15
+job uci-bike-sharing-day: 731 grid steps, baseline dc1765d62b44, holdout 275 steps
+  wasserstein   raw alerts 19/275 incidents 2 | injected recall 12/12 ci95 [0.757499, 1.0] median delay 4.5 | control hits 2/12
+  median_shift  raw alerts 10/275 incidents 2 | injected recall 12/12 ci95 [0.757499, 1.0] median delay 7.0 | control hits 2/12
+caveats:
+ - Scores use only past data (causal); incidents are statistical shifts versus a frozen baseline, not confirmed real-world events.
+ - No ground-truth labels exist for the holdouts; raw alert counts and incident counts are burden measures, not accuracy.
+ - Thresholds match both methods on calibration exceedance rate; the max over features and autocorrelated windows make holdout burden differ.
+ - Seasonality, trends and regime changes after the baseline raise alerts in both methods (weather and bike-share data are strongly seasonal).
+ - Injected episodes are synthetic mean shifts in baseline-sd units; recall and delay depend on that choice, and repeats share one holdout.
+ - Wilson intervals assume independent episodes; they understate uncertainty. Real controls show how often a window alerts without injection.
+ - These public fixtures were studied before; no freshness or generalisation claim is made.
+wrote runs/index.html and audit.json
+verify ok: run a96af9534a44b1ee contract 46c2ecb325c98e63; outputs byte-identical to recomputation
+Trace Ledger run a96af9534a44b1ee contract 46c2ecb325c98e63 algorithm traceledger-1
+job noaa-USW00013743: 2922 grid steps, baseline 9696b3934d6d, holdout 1096 steps
+  wasserstein   raw alerts 90/1096 incidents 16 | injected recall 15/15 ci95 [0.796111, 1.0] median delay 3 | control hits 8/15
+  median_shift  raw alerts 119/1096 incidents 18 | injected recall 15/15 ci95 [0.796111, 1.0] median delay 6 | control hits 10/15
+job uci-bike-sharing-day: 731 grid steps, baseline dc1765d62b44, holdout 275 steps
+  wasserstein   raw alerts 19/275 incidents 2 | injected recall 12/12 ci95 [0.757499, 1.0] median delay 4.5 | control hits 2/12
+  median_shift  raw alerts 10/275 incidents 2 | injected recall 12/12 ci95 [0.757499, 1.0] median delay 7.0 | control hits 2/12
+caveats:
+ - Scores use only past data (causal); incidents are statistical shifts versus a frozen baseline, not confirmed real-world events.
+ - No ground-truth labels exist for the holdouts; raw alert counts and incident counts are burden measures, not accuracy.
+ - Thresholds match both methods on calibration exceedance rate; the max over features and autocorrelated windows make holdout burden differ.
+ - Seasonality, trends and regime changes after the baseline raise alerts in both methods (weather and bike-share data are strongly seasonal).
+ - Injected episodes are synthetic mean shifts in baseline-sd units; recall and delay depend on that choice, and repeats share one holdout.
+ - Wilson intervals assume independent episodes; they understate uncertainty. Real controls show how often a window alerts without injection.
+ - These public fixtures were studied before; no freshness or generalisation claim is made.
+locked bridge-out/weather.lock (prefix 102131 bytes through 2023-12-31; lock_sha256 78f998e97a697a5ee9fc94c42dc5ebdb79c69349ed648f4b6d78b62cb6d60d07)
+Weather Ledger daily sensor review: policy comparison
+method seasonal-doy-window-v1 | weekly budget 4 | threshold quantile 0.95 | costs TMAX=3, TMIN=2
+fit window trains seasonal scales only; calibration window sets thresholds only; holdout is locked, descriptive only, and chose nothing.
+
+[calibration] 2022-01-01 to 2023-12-31 | weeks=105 with_exceedances=42 exceedances=73 high_severity=8 available_utility=31.420
+  knapsack  reviewed=50 total_cost=119 utility=23.848 missed_high=2 coverage=TMAX=19/37 TMIN=31/36
+  greedy    reviewed=49 total_cost=118 utility=23.732 missed_high=2 coverage=TMAX=20/37 TMIN=29/36
+  knapsack minus greedy utility=0.116
+[holdout] 2024-01-01 to 2025-12-31 | weeks=105 with_exceedances=47 exceedances=111 high_severity=7 available_utility=45.793
+  knapsack  reviewed=61 total_cost=139 utility=32.314 missed_high=0 coverage=TMAX=17/46 TMIN=44/65
+  greedy    reviewed=60 total_cost=138 utility=32.275 missed_high=0 coverage=TMAX=18/46 TMIN=42/65
+  knapsack minus greedy utility=0.039
+
+diagnostics: days=2922 gap_days=0 missing_TMAX=0 missing_TMIN=0
+gap sample (first 0): none
+Gaps and missing fields are never imputed; they yield no exceedance.
+
+review burden = reviewed items and total cost; coverage = reviewed/exceedances per sensor.
+Proxy utility = sum of (z - calibrated threshold) over reviewed exceedances. It is a defined proxy, not measured
+incident detection, forecast skill or demonstrated benefit of reviewing; no no-review baseline is evaluated.
+Knapsack maximises utility per week exactly; greedy takes descending severity under the same budget.
+wrote bridge-out/desk (run_id 0ff9d64c1417b6aacd2cfe416ccd7d1a)
+OK: lock and desk match byte-exact recomputation (run_id 0ff9d64c1417b6aacd2cfe416ccd7d1a)
+bridge ok: Weather Ledger freeze/run/verify returned 0. Its alarms are a separate method and are not merged with or counted as Trace Ledger incidents.
+test_bad_timestamp_and_symlink (test_traceledger.Inputs.test_bad_timestamp_and_symlink) ... ok
+test_diagnostics_and_safe_text (test_traceledger.Inputs.test_diagnostics_and_safe_text) ... ok
+test_malformed (test_traceledger.Inputs.test_malformed) ... ok
+test_consolidate_oracle (test_traceledger.Numerics.test_consolidate_oracle) ... ok
+test_contract_hash (test_traceledger.Numerics.test_contract_hash) ... ok
+test_median_oracle_and_prefix (test_traceledger.Numerics.test_median_oracle_and_prefix) ... ok
+test_no_leakage_and_baseline_version (test_traceledger.Numerics.test_no_leakage_and_baseline_version) ... ok
+test_series_oracles_and_injection (test_traceledger.Numerics.test_series_oracles_and_injection) ... ok
+test_w1_oracle (test_traceledger.Numerics.test_w1_oracle) ... ok
+test_bridge_stub (test_traceledger.Outputs.test_bridge_stub) ... ok
+test_determinism_and_summary (test_traceledger.Outputs.test_determinism_and_summary) ... ok
+test_html_safe_embedding (test_traceledger.Outputs.test_html_safe_embedding) ... ok
+test_refusals (test_traceledger.Outputs.test_refusals) ... ok
+test_replay (test_traceledger.Outputs.test_replay) ... ok
+test_resume_recovery_and_foreign (test_traceledger.Outputs.test_resume_recovery_and_foreign) ... ok
+test_subprocess_cli (test_traceledger.Outputs.test_subprocess_cli) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.467s
+
+OK
+ok: job selector populated
+ok: incident rows rendered
+ok: no horizontal overflow at 375px
+ok: first Tab reaches skip link
+ok: search filter keeps I001
+ok: keyboard selection shows evidence chart
+ok: focus kept on incident button
+ok: note text rendered as text, not HTML
+ok: textarea mirrors downloaded export
+ok: export holds the review note
+ok: still no overflow with detail open
+ok: replay rehydrated annotation
+ok: CLI rejects stale notes
+ok: no network requests (offline)
+browser checks passed

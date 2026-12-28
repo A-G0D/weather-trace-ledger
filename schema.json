@@ -1,0 +1,24 @@
+{
+ "schema_version": 1,
+ "title": "NOAA NCEI daily observations USW00013743: daily sensor review",
+ "date_column": "DATE",
+ "station": {"column": "STATION", "expected": "USW00013743"},
+ "sensors": [
+  {"name": "TMAX", "column": "TMAX", "unit": "celsius", "min": -60, "max": 60, "cost": 3},
+  {"name": "TMIN", "column": "TMIN", "unit": "celsius", "min": -60, "max": 60, "cost": 2}
+ ],
+ "windows": {
+  "fit": ["2018-01-01", "2021-12-31"],
+  "calibration": ["2022-01-01", "2023-12-31"],
+  "holdout": ["2024-01-01", "2025-12-31"]
+ },
+ "limits": {"max_bytes": 5000000, "max_rows": 4000, "max_span_days": 3000, "sample_display": 20},
+ "policy": {
+  "weekly_budget": 4,
+  "quantile": 0.95,
+  "half_width_days": 7,
+  "min_scale": 1.0,
+  "min_bucket_n": 30,
+  "high_severity_z": 1.0
+ }
+}

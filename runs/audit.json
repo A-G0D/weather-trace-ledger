@@ -1,0 +1,185 @@
+{
+ "algorithm": "traceledger-1",
+ "caveats": [
+  "Scores use only past data (causal); incidents are statistical shifts versus a frozen baseline, not confirmed real-world events.",
+  "No ground-truth labels exist for the holdouts; raw alert counts and incident counts are burden measures, not accuracy.",
+  "Thresholds match both methods on calibration exceedance rate; the max over features and autocorrelated windows make holdout burden differ.",
+  "Seasonality, trends and regime changes after the baseline raise alerts in both methods (weather and bike-share data are strongly seasonal).",
+  "Injected episodes are synthetic mean shifts in baseline-sd units; recall and delay depend on that choice, and repeats share one holdout.",
+  "Wilson intervals assume independent episodes; they understate uncertainty. Real controls show how often a window alerts without injection.",
+  "These public fixtures were studied before; no freshness or generalisation claim is made."
+ ],
+ "contract_hash": "46c2ecb325c98e63eccf3043575e79cd24975cc6c62444e9bfd03ae5b36b8d03",
+ "hash_trust": "SHA-256 hashes are unkeyed integrity checks, not authentication. Anyone who can rewrite outputs can rewrite hashes; verify therefore recomputes everything from plan, sources and code. Trust roots are those three, not the output folder.",
+ "jobs": [
+  {
+   "baseline_id": "9696b3934d6d",
+   "content_hash": "e43b77eee65f9949f0378ed98f6b8b361f5cccf2062fc5acbdce4e3e442a665a",
+   "holdout": {
+    "median_shift": {
+     "alerts": 119,
+     "alerts_by_feature": [
+      87,
+      52
+     ],
+     "incidents": 18,
+     "points": 1096
+    },
+    "wasserstein": {
+     "alerts": 90,
+     "alerts_by_feature": [
+      55,
+      49
+     ],
+     "incidents": 16,
+     "points": 1096
+    }
+   },
+   "id": "noaa-USW00013743",
+   "injection_summary": {
+    "median_shift": {
+     "control_ci95": [
+      0.417131,
+      0.848239
+     ],
+     "control_hits": 10,
+     "control_rate": 0.666667,
+     "detected": 15,
+     "episodes": 15,
+     "median_delay": 6,
+     "recall": 1.0,
+     "recall_ci95": [
+      0.796111,
+      1.0
+     ]
+    },
+    "wasserstein": {
+     "control_ci95": [
+      0.301166,
+      0.751908
+     ],
+     "control_hits": 8,
+     "control_rate": 0.533333,
+     "detected": 15,
+     "episodes": 15,
+     "median_delay": 3,
+     "recall": 1.0,
+     "recall_ci95": [
+      0.796111,
+      1.0
+     ]
+    }
+   },
+   "key": "b587fb2f634cbf0a554287bf350dba2aea7ac2cfe28e0737bbcc5dc0c7345855",
+   "source_sha256": "501d86f72c9aef64fb5ce47ebea336c246963729b727a7a9273a9769195a9aba"
+  },
+  {
+   "baseline_id": "dc1765d62b44",
+   "content_hash": "728ffb4d1e099cf0661e0fd9f180e4b08276a1ff997d7d67b77e49c14074e9e8",
+   "holdout": {
+    "median_shift": {
+     "alerts": 10,
+     "alerts_by_feature": [
+      9,
+      5
+     ],
+     "incidents": 2,
+     "points": 275
+    },
+    "wasserstein": {
+     "alerts": 19,
+     "alerts_by_feature": [
+      10,
+      19
+     ],
+     "incidents": 2,
+     "points": 275
+    }
+   },
+   "id": "uci-bike-sharing-day",
+   "injection_summary": {
+    "median_shift": {
+     "control_ci95": [
+      0.046964,
+      0.448036
+     ],
+     "control_hits": 2,
+     "control_rate": 0.166667,
+     "detected": 12,
+     "episodes": 12,
+     "median_delay": 7.0,
+     "recall": 1.0,
+     "recall_ci95": [
+      0.757499,
+      1.0
+     ]
+    },
+    "wasserstein": {
+     "control_ci95": [
+      0.046964,
+      0.448036
+     ],
+     "control_hits": 2,
+     "control_rate": 0.166667,
+     "detected": 12,
+     "episodes": 12,
+     "median_delay": 4.5,
+     "recall": 1.0,
+     "recall_ci95": [
+      0.757499,
+      1.0
+     ]
+    }
+   },
+   "key": "548fcddb123b2f508551c9a61d493eb3b22d453b9f1694bcb56c7018fee88bb3",
+   "source_sha256": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be"
+  }
+ ],
+ "plan": {
+  "injection": {
+   "count": 5,
+   "delta": 2.0,
+   "repeats": 3
+  },
+  "jobs": [
+   {
+    "baseline_end": "2020-12-31T00:00:00",
+    "calibration_end": "2022-12-31T00:00:00",
+    "features": [
+     "TMAX",
+     "TMIN"
+    ],
+    "id": "noaa-USW00013743",
+    "interval_seconds": 86400,
+    "path": "monitor.csv",
+    "time_format": "%Y-%m-%d",
+    "timestamp": "DATE",
+    "window": 14
+   },
+   {
+    "baseline_end": "2011-12-31T00:00:00",
+    "calibration_end": "2012-03-31T00:00:00",
+    "features": [
+     "cnt",
+     "registered"
+    ],
+    "id": "uci-bike-sharing-day",
+    "interval_seconds": 86400,
+    "path": "day.csv",
+    "time_format": "%Y-%m-%d",
+    "timestamp": "dteday",
+    "window": 14
+   }
+  ],
+  "max_bytes": 5000000,
+  "max_rows": 50000,
+  "merge_gap": 7,
+  "quantile": 0.95,
+  "schema_version": 1,
+  "seed": 7,
+  "window": 14
+ },
+ "run_id": "a96af9534a44b1ee",
+ "schema_version": 1,
+ "tool": "traceledger"
+}
