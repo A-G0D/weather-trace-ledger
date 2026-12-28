@@ -1,0 +1,81 @@
+{
+ "config": {
+  "block": 35,
+  "boot": 2000,
+  "cand_grid": [
+   0.99,
+   0.975,
+   0.95,
+   0.925,
+   0.9
+  ],
+  "clim_half": 15,
+  "detect_span": 14,
+  "dev": [
+   2021,
+   2022
+  ],
+  "dev_reps": 5,
+  "dur": 10,
+  "fresh_year": 2026,
+  "gate": {
+   "alert_ci_low_gt": 0.0,
+   "delay_max_increase": 1.0,
+   "det_ci_low_min": -0.2,
+   "det_diff_min": -0.05,
+   "min_blocks": 8
+  },
+  "mags": [
+   1.0,
+   1.5,
+   2.0
+  ],
+  "merge_gap": 7,
+  "min_block_valid": 32,
+  "min_valid": 10,
+  "onset": [
+   16,
+   20
+  ],
+  "raw_q": 0.95,
+  "seed": 20260101,
+  "sens_tol": 0.02,
+  "station": "USW00013743",
+  "train": [
+   2018,
+   2020
+  ],
+  "window": 14
+ },
+ "dev": {
+  "blocks": 20,
+  "cand": {
+   "clean_alert_frac": 0.011364,
+   "det": 0.95,
+   "q": 0.99,
+   "thr": 1.373417
+  },
+  "eligible": true,
+  "episodes": 100,
+  "raw": {
+   "clean_alert_frac": 0.05,
+   "det": 0.38,
+   "thr": 1.499013
+  }
+ },
+ "gate": {
+  "alert_ci_low_gt": 0.0,
+  "delay_max_increase": 1.0,
+  "det_ci_low_min": -0.2,
+  "det_diff_min": -0.05,
+  "min_blocks": 8
+ },
+ "inputs": {
+  "dev_rows": 730,
+  "monitor_csv_sha256": "501d86f72c9aef64fb5ce47ebea336c246963729b727a7a9273a9769195a9aba",
+  "train_rows": 1096,
+  "used_rows_sha256": "d54aad0375f60befc0a5052ff36590c73874b04b1fa938f5d411d9f1ea894c2a"
+ },
+ "method_sha256": "4ba6867f3f01cf05f4efdbd13dd44318e463c42b636b414902236f542db9093d",
+ "schema": 1
+}
