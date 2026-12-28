@@ -1,0 +1,22 @@
+Ran 26 tests in 3.302s
+OK
+frozen: lock_id 3a7ba4882d5eccaae25b21420bc8ef4a6a933006a0edc0260686cc94d222274f
+evidence id a81f214267aeab8f2fd0fd7a4cefed9b67db7950bcc5d6fca055f4ba744e0019: retain_raw background-alert reduction not compellingly positive (CI lower bound not > 0.0); mean delay increase above 1.0 days
+OK   evidence.json expected sha256=9f2b3c8d0a484176461e6094a6e8ba34995c74321899ef9345c5060044de4836
+OK   dashboard.html expected sha256=a135a6d8ae8639a13497ecd26c952015b11e9fa352f87c5ffe80b3df2cd4bff1
+OK   legacy verify rc=0
+      - Injected episodes are synthetic mean shifts in baseline-sd units; recall and delay depend on that choice, and repeats share one holdout.
+      - Wilson intervals assume independent episodes; they understate uncertainty. Real controls show how often a window alerts without injection.
+      - These public fixtures were studied before; no freshness or generalisation claim is made.
+ok   evidence id shown matches evidence.json
+ok   timeline has a first block
+ok   keyboard selects block 0
+ok   graph draws four series
+ok   export is tied to evidence id and holds the note
+ok   import restores the note
+ok   foreign-evidence import rejected, notes unchanged
+ok   arrow key moves selection
+ok   legacy report link is a relative file URL to an existing file
+ok   legacy report opens
+ok   no non-local requests
+all checks passed
